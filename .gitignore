@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Spark / exécution locale
+spark-warehouse/
+checkpoint/
+*.parquet
+metastore_db/
+derby.log
+
+# Divers
+.env
+.DS_Store
+Thumbs.db

@@ -1,0 +1,22 @@
+# =============================================================================
+#  pipelines.yml - configuration finale (TP5)
+#  Emplacement : /opt/sante/tp5/settings/v2/pipelines.yml
+#  Lancement   : sudo python3 ~/tp5/outils/tp5.py ingerer ...   (ou, à la main :
+#                sudo -u logstash /usr/share/logstash/bin/logstash --path.settings /opt/sante/tp5/settings/v2)
+# =============================================================================
+
+# Pipeline principal : fiabilisé (file persistante + DLQ) et optimisé
+- pipeline.id: sante-v2
+  path.config: "/opt/sante/tp5/conf/v2/sante-ingestion-v2.conf"
+  pipeline.workers: 2           # = nombre de vCPU d'ELK-01 (levier L2 : 4 workers testés)
+  pipeline.batch.size: 1000     # levier L1 : 125 -> 1000 (valeur à confirmer par les mesures)
+  queue.type: persisted         # [F2] aucun événement accepté n'est perdu en cas d'arrêt brutal
+  queue.max_bytes: 1gb
+  dead_letter_queue.enable: true   # [F5] erreurs 400/404 conservées
+
+# Pipeline de relecture de la dead letter queue -> index sante-attente
+- pipeline.id: sante-dlq
+  path.config: "/opt/sante/tp5/conf/v2/sante-dlq.conf"
+  pipeline.workers: 1
+  queue.type: memory
+  dead_letter_queue.enable: false

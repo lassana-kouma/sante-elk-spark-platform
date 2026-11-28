@@ -1,0 +1,43 @@
+{
+  "fichiers": 125,
+  "evenements_distincts": 10000,
+  "lignes_emises": 10296,
+  "par_statut": {
+    "valide": 9071,
+    "tardif_accepte": 391,
+    "invalide": 489,
+    "doublon": 296,
+    "tardif_rejete": 48,
+    "controle": 1
+  },
+  "par_type": {
+    "mesure_vitale": 8833,
+    "alarme_technique": 792,
+    "evenement_patient": 670,
+    "controle": 1
+  },
+  "defauts_injectes": {
+    "json_illisible": 87,
+    "valeur_invalide": 78,
+    "champ_manquant": 74,
+    "horodatage_invalide": 85,
+    "service_inconnu": 76,
+    "type_inconnu": 89
+  },
+  "duree_emission_s": 249.2,
+  "debit_emission_lignes_s": 41.3,
+  "temps_evenementiel": [
+    "2026-10-08T00:00:00Z",
+    "2026-10-08T04:09:57Z"
+  ],
+  "parametres": {
+    "evenements": 10000,
+    "par_fichier": 80,
+    "intervalle": 2.0,
+    "minutes_par_fichier": 2,
+    "graine": 2026,
+    "historique": "/home/student/tp6/travail/historique/mesures_50k.jsonl",
+    "dossier": "/home/student/tp6/travail/flux",
+    "reinitialiser": false
+  }
+}

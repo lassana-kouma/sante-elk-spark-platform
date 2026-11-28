@@ -1,0 +1,53 @@
+{
+  "date": "2026-11-24T16:46:29+00:00",
+  "controles": {
+    "elasticsearch_cluster_vert_2_noeuds": true,
+    "kibana_disponible": true,
+    "ingestion_mesures_egal_manifeste": true,
+    "ingestion_rejets_egal_manifeste": true,
+    "aucune_perte_lus_egal_indexes_plus_rejets_plus_doublons": true,
+    "mapping_types_explicites": true,
+    "spark_batch_5_controles": true,
+    "spark_batch_mesures_egal_elasticsearch": true,
+    "streaming_lots_continus_lignes_lues_une_fois": true,
+    "streaming_invalides_conformes": true,
+    "streaming_fenetres_conformes": true,
+    "streaming_retards_de_plus_de_30_min_exclus": true,
+    "streaming_reprise_depuis_checkpoint": true,
+    "graphx_seuils_500_2000_et_controles": true,
+    "graphx_patients_egal_elasticsearch": true,
+    "resultats_spark_reindexes": true,
+    "kibana_2_tableaux_de_bord_et_visualisations": true,
+    "meme_moniteur_defaillant_es_batch_streaming": true,
+    "graphe_patients_du_moniteur_defaillant": true,
+    "taux_alerte_identiques_elasticsearch_et_spark": true
+  },
+  "comptes": {
+    "sante-mesures-50k": 47600,
+    "sante-rejets-50k": 2400,
+    "sante-spark-moniteurs": 60,
+    "sante-flux-fenetres": 1139,
+    "sante-graphe-patients": 3344,
+    "patients_distincts_es": 3344
+  },
+  "taux_alerte_es": {
+    "Urgences": 6.3,
+    "Cardiologie": 9.2,
+    "Pneumologie": 14.4,
+    "Médecine interne": 4.7,
+    "Gériatrie": 6.9,
+    "Réanimation": 12.4
+  },
+  "taux_alerte_spark": {
+    "Pneumologie": 14.4,
+    "Réanimation": 12.4,
+    "Cardiologie": 9.2,
+    "Gériatrie": 6.9,
+    "Urgences": 6.3,
+    "Médecine interne": 4.7
+  },
+  "tableaux_de_bord": [
+    "Projet final - Surveillance des signes vitaux",
+    "Projet final - Résultats Spark (batch, streaming, GraphX)"
+  ]
+}

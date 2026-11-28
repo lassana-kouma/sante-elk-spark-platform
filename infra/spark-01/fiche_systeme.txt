@@ -1,0 +1,37 @@
+=== Machine : spark-01   (collecte du 2026-11-24T16:51:03+00:00)
+
+=== Système
+PRETTY_NAME="Ubuntu 22.04.5 LTS"
+VERSION="22.04.5 LTS (Jammy Jellyfish)"
+5.15.0-198-generic
+
+=== Processeur
+Architecture:                            x86_64
+CPU(s):                                  2
+Model name:                              11th Gen Intel(R) Core(TM) i7-11800H @ 2.30GHz
+Thread(s) per core:                      1
+Core(s) per socket:                      2
+
+=== Mémoire
+               total        used        free      shared  buff/cache   available
+Mem:           1.9Gi       193Mi       1.2Gi       0.0Ki       566Mi       1.6Gi
+Swap:          3.8Gi       2.0Mi       3.8Gi
+
+=== Disque
+/dev/sda2        20G   11G  8.4G  56% /
+
+=== Réseau
+enp0s3           UP             10.0.2.15/24 metric 100 
+enp0s8           UP             192.168.11.213/24 
+
+=== Ports en écoute
+0.0.0.0:22 users:(("sshd",pid=14052,fd=3))
+[::]:22 users:(("sshd",pid=14052,fd=4))
+
+=== Services
+
+=== Versions
+openjdk version "17.0.20.1" 2026-08-18
+Python 3.10.12
+   /___/ .__/\_,_/_/ /_/\_\   version 4.2.0
+Using Scala version 2.13.18, OpenJDK 64-Bit Server VM, 17.0.20.1

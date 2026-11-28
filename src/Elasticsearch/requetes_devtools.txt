@@ -1,0 +1,100 @@
+# Projet final ELK + Spark - Requêtes Elasticsearch de démonstration (SOMDA / KOUMA)
+# À coller dans Kibana > Dev Tools > Console (http://192.168.11.211:5601/app/dev_tools#/console).
+# Chaque requête répond à une question métier.
+
+# --- 0. État du cluster et des index
+GET _cluster/health
+GET _cat/nodes?v&h=name,ip,node.role,master,heap.percent,ram.percent
+GET _cat/indices/sante-*?v&h=index,health,pri,rep,docs.count,store.size&s=index
+GET _cat/shards/sante-mesures-50k?v
+
+# --- 1. Structure de l'index (mapping explicite et strict)
+GET sante-mesures-50k/_mapping
+
+# --- 2. Recherche plein texte : quelles mesures signalent une difficulté respiratoire ?
+GET sante-mesures-50k/_search
+{
+  "query": { "match": { "commentaire_soignant": "dyspnée désaturation" } },
+  "_source": ["patient_id", "service", "spo2", "commentaire_soignant"],
+  "size": 5
+}
+
+# --- 3. Filtres : patients de Pneumologie en hypoxie sévère (SpO2 < 90 %) du 5 au 7 octobre
+GET sante-mesures-50k/_search
+{
+  "size": 0,
+  "track_total_hits": true,
+  "query": { "bool": { "filter": [
+    { "term":  { "service": "Pneumologie" } },
+    { "range": { "spo2": { "lt": 90 } } },
+    { "range": { "horodatage": { "gte": "2026-10-05", "lt": "2026-10-08" } } }
+  ] } },
+  "aggs": { "par_moniteur": { "terms": { "field": "dispositif_id", "size": 5 } } }
+}
+
+# --- 4. Agrégations : profil clinique de chaque service (KPI du tableau de bord)
+GET sante-mesures-50k/_search
+{
+  "size": 0,
+  "aggs": { "service": {
+    "terms": { "field": "service", "size": 6 },
+    "aggs": {
+      "spo2_moyenne":  { "avg": { "field": "spo2" } },
+      "fc_moyenne":    { "avg": { "field": "frequence_cardiaque" } },
+      "en_alerte":     { "filter": { "term": { "statut": "alerte" } } },
+      "patients":      { "cardinality": { "field": "patient_id" } }
+    }
+  } }
+}
+
+# --- 5. Agrégation temporelle : nombre d'alertes par jour et type dominant
+GET sante-mesures-50k/_search
+{
+  "size": 0,
+  "query": { "term": { "statut": "alerte" } },
+  "aggs": { "jour": {
+    "date_histogram": { "field": "horodatage", "calendar_interval": "day" },
+    "aggs": { "type": { "terms": { "field": "alertes", "size": 1 } } }
+  } }
+}
+
+# --- 6. Moniteurs de Pneumologie classés par SpO2 moyenne (scénario 1)
+GET sante-mesures-50k/_search
+{
+  "size": 0,
+  "query": { "term": { "service": "Pneumologie" } },
+  "aggs": { "moniteur": {
+    "terms": { "field": "dispositif_id", "size": 10, "order": { "spo2": "asc" } },
+    "aggs": { "spo2": { "avg": { "field": "spo2" } } }
+  } }
+}
+
+# --- 7. Qualité des données : rejets par catégorie et motif principal
+GET sante-rejets-50k/_search
+{
+  "size": 0,
+  "aggs": { "categorie": {
+    "terms": { "field": "categorie_anomalie" },
+    "aggs": { "motif": { "terms": { "field": "motifs_rejet", "size": 1 } } }
+  } }
+}
+
+# --- 8. Résultats Spark réindexés : moniteurs suspects (batch), alarmes du flux (streaming), contacts (GraphX)
+GET sante-spark-moniteurs/_search
+{ "query": { "term": { "suspect": true } } }
+
+GET sante-flux-fenetres/_search
+{
+  "size": 0,
+  "query": { "term": { "type": "moniteur" } },
+  "aggs": { "m": { "terms": { "field": "dispositif_id", "size": 3, "order": { "alarmes": "desc" } },
+                   "aggs": { "alarmes": { "sum": { "field": "nb_alarmes_techniques" } } } } }
+}
+
+GET sante-graphe-patients/_search
+{
+  "query": { "range": { "distance_cas_index": { "gte": 0 } } },
+  "sort": [ { "distance_cas_index": "asc" } ],
+  "_source": ["patient_id", "chambre", "distance_cas_index", "recouvrement_h", "present_dans_flux", "priorite"],
+  "size": 20
+}

@@ -1,0 +1,6 @@
+mesure_id,patient_id,sexe,age,service,chambre,dispositif_id,horodatage,frequence_cardiaque,spo2,tension_systolique,tension_diastolique,temperature,frequence_respiratoire,sous_oxygene,commentaire_soignant
+TEST-OK-001,PAT-TEST-1,F,45,Cardiologie,CAR-101,MON-CAR-01,2026-10-03 10:00:00,78,97,125,80,36.8,16,non,RAS
+TEST-DLQ-001,PAT-TEST-2,M,60,Urgences,URG-201,MON-URG-02,2026-10-03 10:05:00,82,96,130,82,37.0,17,non,INJECTION_TEST_DLQ
+TEST-DLQ-002,PAT-TEST-3,F,71,Gériatrie,GER-301,MON-GER-03,2026-10-03 10:10:00,74,95,140,85,36.6,15,non,INJECTION_TEST_DLQ
+TEST-OK-002,PAT-TEST-4,M,52,Pneumologie,PNE-102,MON-PNE-02,2026-10-03 10:15:00,88,93,128,79,37.2,18,oui,Patient calme
+TEST-DLQ-003,PAT-TEST-5,M,38,Réanimation,REA-202,MON-REA-04,2026-10-03 10:20:00,95,94,118,72,37.4,20,oui,INJECTION_TEST_DLQ

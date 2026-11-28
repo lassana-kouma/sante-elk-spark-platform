@@ -1,0 +1,90 @@
+{
+  "settings": {
+    "number_of_shards": 1,
+    "number_of_replicas": 1
+  },
+  "mappings": {
+    "dynamic": "strict",
+    "_meta": {
+      "projet": "Surveillance des signes vitaux - TP5 (Jalon 3)",
+      "description": "Résultats des exécutions mesurées (tests de performance), un document par exécution."
+    },
+    "properties": {
+      "date": {
+        "type": "date"
+      },
+      "configuration": {
+        "type": "keyword"
+      },
+      "execution": {
+        "type": "short"
+      },
+      "pipeline": {
+        "type": "keyword"
+      },
+      "lot": {
+        "type": "keyword"
+      },
+      "workers": {
+        "type": "short"
+      },
+      "batch_size": {
+        "type": "integer"
+      },
+      "queue": {
+        "type": "keyword"
+      },
+      "refresh_interval": {
+        "type": "keyword"
+      },
+      "replicas": {
+        "type": "short"
+      },
+      "lignes": {
+        "type": "integer"
+      },
+      "evenements_lus": {
+        "type": "integer"
+      },
+      "duree_s": {
+        "type": "float"
+      },
+      "debit_evt_s": {
+        "type": "float"
+      },
+      "indexes": {
+        "type": "integer"
+      },
+      "rejets": {
+        "type": "integer"
+      },
+      "doublons_409": {
+        "type": "integer"
+      },
+      "erreurs_dlq": {
+        "type": "integer"
+      },
+      "conforme": {
+        "type": "boolean"
+      },
+      "memoire_dispo_mo": {
+        "type": "integer"
+      },
+      "vcpu": {
+        "type": "short"
+      },
+      "charge_1min": {
+        "type": "float"
+      },
+      "cpu_logstash_moy_pct": {
+        "type": "float"
+      },
+      "cpu_logstash_max_pct": {
+        "type": "float"
+      },
+      "heap_logstash_max_mo": {
+        "type": "integer"
+      }
+    }
+  }
+}

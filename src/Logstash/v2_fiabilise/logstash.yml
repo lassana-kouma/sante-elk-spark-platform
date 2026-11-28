@@ -1,0 +1,11 @@
+# =============================================================================
+#  logstash.yml - réglages de l'instance du TP5
+#  Emplacement : /opt/sante/tp5/settings/v2/logstash.yml
+#  (jvm.options et log4j2.properties sont copiés depuis /etc/logstash : heap 1 Go)
+# =============================================================================
+path.data: /var/lib/logstash-v2          # file persistante, DLQ, sincedb du TP5
+path.logs: /var/log/logstash-tp5
+api.http.host: 127.0.0.1
+api.http.port: 9600
+config.reload.automatic: false
+dead_letter_queue.flush_interval: 2000   # la DLQ est rendue lisible toutes les 2 s

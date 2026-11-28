@@ -1,0 +1,103 @@
+{
+  "settings": {
+    "number_of_shards": 2,
+    "number_of_replicas": 1
+  },
+  "mappings": {
+    "dynamic": "strict",
+    "_meta": {
+      "projet": "Surveillance des signes vitaux - TP5 (Jalon 3)",
+      "version_modele": "2",
+      "description": "Mesures valides. v2 = v1 + empreinte (SHA-256 de la ligne source) + execution_id (exécution qui a créé le document). Tout champ non prévu est refusé (dynamic strict). Alias d'écriture et de lecture : sante-mesures."
+    },
+    "properties": {
+      "mesure_id": {
+        "type": "keyword"
+      },
+      "patient_id": {
+        "type": "keyword"
+      },
+      "sexe": {
+        "type": "keyword"
+      },
+      "age": {
+        "type": "short"
+      },
+      "service": {
+        "type": "keyword"
+      },
+      "chambre": {
+        "type": "keyword"
+      },
+      "dispositif_id": {
+        "type": "keyword"
+      },
+      "horodatage": {
+        "type": "date",
+        "format": "strict_date_optional_time||epoch_millis"
+      },
+      "frequence_cardiaque": {
+        "type": "short"
+      },
+      "spo2": {
+        "type": "short"
+      },
+      "tension_systolique": {
+        "type": "short"
+      },
+      "tension_diastolique": {
+        "type": "short"
+      },
+      "pression_arterielle_moyenne": {
+        "type": "float"
+      },
+      "temperature": {
+        "type": "scaled_float",
+        "scaling_factor": 10
+      },
+      "frequence_respiratoire": {
+        "type": "short"
+      },
+      "sous_oxygene": {
+        "type": "boolean"
+      },
+      "commentaire_soignant": {
+        "type": "text",
+        "analyzer": "french",
+        "fields": {
+          "brut": {
+            "type": "keyword",
+            "ignore_above": 256
+          }
+        }
+      },
+      "statut": {
+        "type": "keyword"
+      },
+      "alertes": {
+        "type": "keyword"
+      },
+      "nb_alertes": {
+        "type": "byte"
+      },
+      "niveau_gravite": {
+        "type": "keyword"
+      },
+      "corrections": {
+        "type": "keyword"
+      },
+      "fichier_source": {
+        "type": "keyword"
+      },
+      "empreinte": {
+        "type": "keyword"
+      },
+      "execution_id": {
+        "type": "keyword"
+      },
+      "@timestamp": {
+        "type": "date"
+      }
+    }
+  }
+}

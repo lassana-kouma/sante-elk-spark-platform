@@ -1,0 +1,38 @@
+=== Machine : elk-02   (collecte du 2026-11-24T16:50:26+00:00)
+
+=== Système
+PRETTY_NAME="Ubuntu 22.04.5 LTS"
+VERSION="22.04.5 LTS (Jammy Jellyfish)"
+5.15.0-198-generic
+
+=== Processeur
+Architecture:                            x86_64
+CPU(s):                                  2
+Model name:                              11th Gen Intel(R) Core(TM) i7-11800H @ 2.30GHz
+Thread(s) per core:                      1
+Core(s) per socket:                      2
+
+=== Mémoire
+               total        used        free      shared  buff/cache   available
+Mem:           2.4Gi       1.8Gi        67Mi       1.0Mi       541Mi       443Mi
+Swap:          3.8Gi       0.0Ki       3.8Gi
+
+=== Disque
+/dev/sda2        20G   11G  8.5G  55% /
+
+=== Réseau
+enp0s3           UP             10.0.2.15/24 metric 100 
+enp0s8           UP             192.168.11.212/24 
+
+=== Ports en écoute
+0.0.0.0:22 users:(("sshd",pid=686,fd=3))
+[::ffff:192.168.11.212]:9300 users:(("java",pid=930,fd=564))
+[::]:22 users:(("sshd",pid=686,fd=4))
+[::ffff:192.168.11.212]:9200 users:(("java",pid=930,fd=566))
+
+=== Services
+elasticsearch : active
+
+=== Versions
+elasticsearch 8.19.22
+Python 3.10.12

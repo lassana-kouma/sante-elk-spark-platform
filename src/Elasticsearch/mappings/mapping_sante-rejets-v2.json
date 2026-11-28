@@ -1,0 +1,64 @@
+{
+  "settings": {
+    "number_of_shards": 1,
+    "number_of_replicas": 1
+  },
+  "mappings": {
+    "dynamic": false,
+    "_meta": {
+      "projet": "Surveillance des signes vitaux - TP5 (Jalon 3)",
+      "version_modele": "2",
+      "description": "Evénements rejetés par le contrôle qualité (erreurs de QUALITÉ DES DONNÉES). Valeurs brutes conservées dans _source (dynamic false). Alias : sante-rejets."
+    },
+    "properties": {
+      "mesure_id": {
+        "type": "keyword"
+      },
+      "patient_id": {
+        "type": "keyword"
+      },
+      "service": {
+        "type": "keyword"
+      },
+      "horodatage": {
+        "type": "keyword"
+      },
+      "categorie_anomalie": {
+        "type": "keyword"
+      },
+      "motifs_rejet": {
+        "type": "keyword"
+      },
+      "champs_en_erreur": {
+        "type": "keyword"
+      },
+      "nb_anomalies": {
+        "type": "byte"
+      },
+      "ligne_brute": {
+        "type": "text",
+        "fields": {
+          "brut": {
+            "type": "keyword",
+            "ignore_above": 1024
+          }
+        }
+      },
+      "fichier_source": {
+        "type": "keyword"
+      },
+      "tags": {
+        "type": "keyword"
+      },
+      "empreinte": {
+        "type": "keyword"
+      },
+      "execution_id": {
+        "type": "keyword"
+      },
+      "@timestamp": {
+        "type": "date"
+      }
+    }
+  }
+}

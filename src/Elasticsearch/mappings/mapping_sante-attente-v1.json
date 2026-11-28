@@ -1,0 +1,55 @@
+{
+  "settings": {
+    "number_of_shards": 1,
+    "number_of_replicas": 1
+  },
+  "mappings": {
+    "dynamic": false,
+    "_meta": {
+      "projet": "Surveillance des signes vitaux - TP5 (Jalon 3)",
+      "version_modele": "1",
+      "description": "Evénements MIS EN ATTENTE : refusés par Elasticsearch à l'indexation (erreurs 400/404, dead letter queue). Conservés avec la raison du refus jusqu'à correction et reprise. Alias : sante-attente."
+    },
+    "properties": {
+      "mesure_id": {
+        "type": "keyword"
+      },
+      "patient_id": {
+        "type": "keyword"
+      },
+      "service": {
+        "type": "keyword"
+      },
+      "execution_id": {
+        "type": "keyword"
+      },
+      "empreinte": {
+        "type": "keyword"
+      },
+      "raison_dlq": {
+        "type": "text",
+        "fields": {
+          "brut": {
+            "type": "keyword",
+            "ignore_above": 2048
+          }
+        }
+      },
+      "plugin_dlq": {
+        "type": "keyword"
+      },
+      "date_dlq": {
+        "type": "keyword"
+      },
+      "statut_attente": {
+        "type": "keyword"
+      },
+      "date_reprise": {
+        "type": "date"
+      },
+      "@timestamp": {
+        "type": "date"
+      }
+    }
+  }
+}

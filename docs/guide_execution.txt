@@ -1,0 +1,85 @@
+=====================================================================================
+ PROJET FINAL ELK + SPARK - COMMANDES, DANS L'ORDRE
+ SOMDA Mwingoum Yanis Fadel / KOUMA Lassana
+ VM : ELK-01 192.168.11.211, ELK-02 192.168.11.212, SPARK-01 192.168.11.213
+ [Fxx] = figure correspondante du rapport final. Durée : environ 1 h 30.
+ À chaque étape, vérifier que la sortie correspond à celle annoncée avant de continuer.
+=====================================================================================
+
+-------------------------------------------------------------------------------------
+ ÉTAPE 0 - Récupérer le code (5 min)
+-------------------------------------------------------------------------------------
+# Cloner le dépôt sur les TROIS machines (ou copier le dossier src/ par scp) :
+git clone https://github.com/lassana-kouma/sante-elk-spark-platform.git ~/depot
+rm -rf ~/final/code && mkdir -p ~/final && cp -r ~/depot/src ~/final/code && ls ~/final/code
+# -> Data_Generation  Elasticsearch  GraphX  Integration  Logstash  Spark_Batch  Spark_Streaming  Tests
+
+-------------------------------------------------------------------------------------
+ ÉTAPE 1 - Disponibilité de tous les composants (ELK-01)
+-------------------------------------------------------------------------------------
+python3 ~/final/code/Integration/final.py etat                              # [F01] [F02]
+# -> cluster GREEN, 2 nœuds ; index sante-* ; Kibana available ; SPARK-01 : Spark 4.2.0
+
+-------------------------------------------------------------------------------------
+ ÉTAPE 2 - GraphX : fichier par patient pour Elasticsearch (SPARK-01, 2 min)
+-------------------------------------------------------------------------------------
+cp ~/final/code/GraphX/analyses_graphx.scala ~/tp6/graphe/analyses_graphx.scala
+spark-shell --master "local[2]" --driver-memory 1g --driver-java-options "-Dfile.encoding=UTF-8" -i ~/tp6/graphe/analyses_graphx.scala 2>&1 | grep --line-buffered -v -E "WARN|INFO" | tail -12
+# -> « Fichier par patient (réindexé dans Elasticsearch) : 3344 patients » puis le Bilan [OK ]
+ls ~/tp6/travail/resultats/batch ~/tp6/travail/resultats/streaming ~/tp6/travail/resultats/graphe
+
+-------------------------------------------------------------------------------------
+ ÉTAPE 3 - Résultats Spark -> Elasticsearch (ELK-01, 2 min)
+-------------------------------------------------------------------------------------
+rm -rf ~/final/spark && mkdir -p ~/final/spark
+scp -r student@spark-01:~/tp6/travail/resultats ~/final/spark/
+scp -r student@spark-01:~/tp6/travail/flux/entree ~/final/spark/flux_entree
+python3 ~/final/code/Integration/final.py resultats                         # [F03]
+# -> 3 lignes [OK ] : sante-spark-moniteurs 60, sante-flux-fenetres 1139, sante-graphe-patients 3344
+
+-------------------------------------------------------------------------------------
+ ÉTAPE 4 - Tableaux de bord Kibana (ELK-01 + navigateur, 15 min)
+-------------------------------------------------------------------------------------
+python3 ~/final/code/Integration/final.py kibana                            # [F04]
+# -> Succès : True ; 26 objets (2 dashboard, 5 index-pattern, 19 lens) + les 2 liens des tableaux de bord
+# Navigateur Windows : http://192.168.11.211:5601 > Dashboards
+#   « Projet final - Surveillance des signes vitaux »                         [F05] vue complète
+#        choisir Service = Pneumologie dans le contrôle en haut               [F06]
+#        cliquer sur MON-PNE-07 dans « SpO2 moyenne par moniteur »            [F07]
+#   « Projet final - Résultats Spark (batch, streaming, GraphX) »              [F08] vue complète
+# Si les contrôles (listes déroulantes) n'apparaissent pas en haut : Edit > Controls > Add control >
+#   Data view « Mesures (sante-mesures-50k) », champ service ; idem niveau_gravite et dispositif_id ; Save.
+
+-------------------------------------------------------------------------------------
+ ÉTAPE 5 - Recherches et agrégations (ELK-01 + Dev Tools, 10 min)
+-------------------------------------------------------------------------------------
+python3 ~/final/code/Integration/final.py requetes                          # [F09] [F10]
+# Kibana > Dev Tools : coller les requêtes de ~/final/code/Elasticsearch/requetes_devtools.txt
+#   (exécuter la n°2 plein texte et la n°4 agrégations par service)          [F11] [F12]
+
+-------------------------------------------------------------------------------------
+ ÉTAPE 6 - Les deux scénarios métier (ELK-01)
+-------------------------------------------------------------------------------------
+python3 ~/final/code/Integration/final.py scenarios                         # [F13] scénario 1  [F14] scénario 2
+
+-------------------------------------------------------------------------------------
+ ÉTAPE 7 - Validation globale (ELK-01)
+-------------------------------------------------------------------------------------
+python3 ~/final/code/Integration/final.py verifier                          # [F15]
+# -> 20 lignes [OK ] (20/20 contrôles conformes)  ;  rapport ~/final/validation/verification_finale.json
+
+-------------------------------------------------------------------------------------
+ ÉTAPE 8 - Configurations réelles et fiches des machines (les 3 VM)
+-------------------------------------------------------------------------------------
+# Sur ELK-01, ELK-02 et SPARK-01 :
+sudo bash ~/final/code/Integration/collecter_config.sh                       # [F16] (sur ELK-01)
+# -> ~/collecte_elk-01.tgz, ~/collecte_elk-02.tgz, ~/collecte_spark-01.tgz
+
+# Sur ELK-01, rassembler tout pour le rapport :
+cd ~ && tar czf ~/final_resultats.tgz final/validation final/spark/resultats/graphe/F_patients.csv collecte_elk-01.tgz && ls -la ~/final_resultats.tgz
+
+# Sur WINDOWS (PowerShell) :
+scp student@192.168.11.211:~/final_resultats.tgz .
+scp student@192.168.11.212:~/collecte_elk-02.tgz .
+scp student@192.168.11.213:~/collecte_spark-01.tgz .
+# -> les 3 archives alimentent le dossier infra/ ; captures F01 à F16 : voir le rapport
